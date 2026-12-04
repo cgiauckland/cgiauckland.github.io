@@ -1,0 +1,77 @@
+/* Guided steps: the screens reuse the site's cards, forms and buttons; only the stage bar and the printed sheet are new */
+/* the steps and the full page share one address: only one shows at a time */
+#gs { display: none; }
+html.gs-on #gs { display: block; }
+html.gs-on .content > #gs ~ *, html.gs-on .content > .lead { display: none; }
+html:not(.gs-ready) section[aria-labelledby="gs-cta"] { display: none; }   /* no script, no steps: hide the button that starts them */
+.gs { scroll-margin-top: 1rem; margin: 0 0 2.5rem; }
+.gs h2:focus { outline: none; }
+.gs-stages { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; }
+.gs-stages li { margin: 0; padding: 0.5rem 0.25rem 0; border-top: 5px solid var(--rule); color: var(--muted); font-size: 0.9375rem; line-height: 1.3; display: flex; gap: 0.4rem; }
+.gs-stages li.is-done { border-top-color: var(--navy); }
+.gs-stages li.is-now { border-top-color: var(--navy); color: var(--navy); font-weight: 700; }
+.gs-count { margin: 0; color: var(--muted); font-weight: 650; }
+.gs-count .gs-stage { display: none; }
+.gs-form h2 { margin: 0.15rem 0 0.75rem; }
+.gs-legend { padding: 0; width: 100%; }
+.gs-cards { grid-template-columns: 1fr; max-width: 40rem; margin: 0 0 1rem; }
+.gs-form h3 { margin: 1.25rem 0 0.25rem; font-size: 1.125rem; color: var(--navy); }
+.gs-ticks .ck-item { border-top-color: var(--rule); }
+.gs .ck-item input:checked + div > label { color: inherit; text-decoration: none; }
+.gs-btns { margin-top: 1.25rem; }
+.gs-alt { margin-top: 1.25rem; }
+.gs-go { font-weight: 700; font-size: 1.1875rem; }
+.gs-portal.btn { display: inline-block; color: #fff; text-decoration: none; font-size: 1.0625rem; }
+.gs-portal.ext::after { display: none; }
+html[data-contrast="high"] .gs-portal.btn { color: #000; }
+.gs-have { margin: 0 0 1.25rem; }
+.gs-have > summary { cursor: pointer; font-weight: 650; color: var(--link); padding: 0.4rem 0; }
+.gs-answers { margin: 0 0 1.25rem; border-top: 1px solid var(--rule); }
+.gs-answers > div { display: grid; grid-template-columns: 10rem 1fr auto; gap: 0.25rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+.gs-answers dt { font-weight: 700; color: var(--navy); }
+.gs-answers dd { margin: 0; }
+.gs-next { margin-top: 2rem; }
+.gs-next h3 { margin-top: 0; }
+@media (max-width: 40rem) {
+  .gs-stages { margin-bottom: 0.75rem; }
+  .gs-stages li { padding: 0; height: 5px; overflow: hidden; }   /* the bar only; the stage name moves to the line below */
+  .gs-count .gs-stage { display: inline; color: var(--navy); }
+  .gs-answers > div { grid-template-columns: 1fr auto; }
+  .gs-answers dt { grid-column: 1; }
+  .gs-answers dd { grid-column: 1; }
+  .gs-answers dd.gs-ch { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .gs-btns { padding-bottom: 3rem; }
+}
+
+/* printed sheet: shown only on paper */
+.gs-sheet { display: none; }
+@media print {
+  html.gs-print body > *:not(.gs-sheet) { display: none !important; }
+  html.gs-print .gs-sheet { display: block; color: #000; font-size: 9pt; line-height: 1.25; }
+  html.gs-print .gs-sheet * { color: #000; }
+  .gs-sheet p { margin: 0; max-width: none; }
+  .gs-ptop { display: flex; justify-content: space-between; border-bottom: 1.5pt solid #000; padding-bottom: 1.5mm; }
+  .gs-porg { font-weight: 700; font-size: 11pt; }
+  .gs-mark { border: 1pt solid #000; padding: 0 2mm; font-weight: 700; }
+  .gs-sheet h1 { font-size: 15pt; margin: 2mm 0 0.5mm; line-height: 1.15; }
+  .gs-sheet h2 { font-size: 10pt; margin: 1.8mm 0 0.6mm; padding: 0; border: 0; line-height: 1.2; break-after: avoid; }
+  .gs-sheet .gs-pnote { margin-top: 0.8mm; }
+  .gs-pans { display: grid; grid-template-columns: 1.3fr 1.2fr 0.7fr; gap: 0.3mm 4mm; }
+  .gs-ptab { width: 100%; border-collapse: collapse; margin: 0; font-size: 9pt; }
+  .gs-ptab th, .gs-ptab td { border: 0.5pt solid #000; padding: 0.5mm 1.5mm; text-align: left; vertical-align: middle; background: none; line-height: 1.22; }
+  .gs-ptab th:not(:first-child), .gs-ptab td:not(:first-child) { width: 16mm; text-align: center; }
+  .gs-ptab tbody tr:last-child td { border-bottom: 0.5pt solid #000; }
+  .gs-plist { list-style: none; margin: 0; padding: 0; }
+  .gs-plist li { margin: 0 0 0.5mm; display: flex; gap: 2mm; max-width: none; }
+  .gs-box { display: inline-block; flex: none; position: relative; width: 3mm; height: 3mm; border: 0.8pt solid #000; margin-top: 0.3mm; vertical-align: -0.4mm; }
+  .gs-box.on::after { content: ""; position: absolute; left: 0.85mm; top: 0.1mm; width: 0.8mm; height: 1.7mm; border: solid #000; border-width: 0 1.2pt 1.2pt 0; transform: rotate(45deg); }
+  .gs-psig { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 4mm; }
+  .gs-psig p { border-bottom: 0.5pt solid #000; height: 9mm; padding-top: 0.8mm; font-size: 8pt; }
+  .gs-psig .w2 { grid-column: span 2; }
+  .gs-poff { display: grid; grid-template-columns: auto 1fr 1fr 1.6fr; gap: 0 3mm; border: 0.8pt solid #000; margin-top: 2.5mm; padding: 1mm 2mm 4mm; }
+  .gs-psig, .gs-poff, .gs-ptab tr, .gs-plist li { break-inside: avoid; }
+  .gs-dense .gs-ptab th, .gs-dense .gs-ptab td { padding-top: 0.25mm; padding-bottom: 0.25mm; }
+  .gs-dense .gs-plist li { margin-bottom: 0.2mm; }
+  .gs-dense h2 { margin-top: 1.3mm; }
+  @page { size: A4; margin: 9mm 13mm; }
+}
