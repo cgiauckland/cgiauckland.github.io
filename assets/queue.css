@@ -1,0 +1,159 @@
+/* Hall queue: the hall screen (body[data-q=screen]) and the counter staff page (body[data-q=counter]). */
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url(fonts/google-sans-flex-latin.woff2) format("woff2");
+  font-weight: 100 1000; font-style: normal; font-display: swap;
+}
+:root {
+  --navy: #214aab; --navy-deep: #162f6a; --night: #0d1a3d; --night-2: #13245a; --line: #2c3f7a;
+  --ink: #1f2430; --muted: #4a5268; --paper: #ffffff; --wash: #e8efff; --rule: #c0d1f7;
+  --now: #ffd34d; --now-ink: #1c1600; --ok: #1d6b3a; --ok-wash: #e3f4e8; --warn: #8a4b00; --warn-wash: #fff1dc;
+  --em: #a3221b; --em-wash: #fbeeed;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Google Sans Flex", "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.4; }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* shared: the set-up and sign-in forms */
+.q-form { max-width: 26rem; margin: 3rem auto; padding: 1.5rem; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; }
+.q-form h1 { font-size: 1.4rem; margin: 0 0 .5rem; color: var(--navy-deep); }
+.q-form p { margin: 0 0 1rem; color: var(--muted); }
+.q-form label { display: block; font-weight: 600; margin: 1rem 0 .3rem; }
+.q-form input { width: 100%; padding: .7rem .8rem; border: 1px solid #8792ad; border-radius: 8px; font-size: 1.05rem; }
+.q-form input:focus, .q-btn:focus-visible, .q-row button:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.q-msg { margin: 1rem 0 0; padding: .6rem .8rem; border-radius: 8px; background: var(--em-wash); color: var(--em); font-weight: 600; }
+.q-msg.ok { background: var(--ok-wash); color: var(--ok); }
+.q-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 3rem; padding: .6rem 1.1rem;
+  border: 2px solid var(--navy); border-radius: 10px; background: var(--paper); color: var(--navy); font-weight: 700; cursor: pointer; }
+.q-btn.primary { background: var(--navy); color: #fff; }
+.q-btn:disabled { opacity: .5; cursor: default; }
+.q-form .q-btn { width: 100%; margin-top: 1.2rem; }
+
+/* ------------------------------------------------------------------ hall screen */
+body[data-q=screen] { background: var(--night); color: #fff; min-height: 100vh; overflow: hidden; }
+/* sized so that at least 10 people waiting show under each counter on a 16:9 TV (queue.js shrinks the list text further
+   only where a screen still has room for fewer) */
+.s-head { display: flex; align-items: center; justify-content: space-between; gap: 2vw; padding: 1vh 2.4vw; background: var(--navy-deep); border-bottom: 4px solid var(--now); line-height: 1.25; }
+.s-org { font-size: clamp(1rem, 1.8vw, 2.3rem); font-weight: 700; }
+.s-date { font-size: clamp(.85rem, 1.15vw, 1.5rem); color: #c9d6f7; }
+.s-clock { font-size: clamp(1.3rem, 2.5vw, 3.2rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+.s-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.2vw; padding: 1.4vh 2vw; height: calc(100vh - var(--q-chrome, 16vh)); }   /* --q-chrome: the header and footer, measured by queue.js */
+.s-col { display: flex; flex-direction: column; min-height: 0; background: var(--night-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.s-counter { padding: 1vh 1.2vw 0; font-size: clamp(1.2rem, 2.1vw, 2.8rem); font-weight: 800; line-height: 1.2; }
+.s-serves { padding: 0 1.2vw .8vh; font-size: clamp(.8rem, 1vw, 1.35rem); color: #c9d6f7; line-height: 1.3; }
+.s-now { margin: 0 .8vw; padding: .8vh 1vw 1vh; border-radius: 12px; background: var(--now); color: var(--now-ink); text-align: center; line-height: 1.3; }
+.s-now-label { font-size: clamp(.8rem, .95vw, 1.3rem); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.s-now .ref-pre { display: block; font-size: clamp(.9rem, 1.4vw, 1.9rem); font-weight: 600; opacity: .8; }
+.s-now .ref-num { display: block; font-size: clamp(2.4rem, 4.8vw, 6.4rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.s-now .ref-whole, .c-now .ref-whole { white-space: nowrap; overflow: hidden; }   /* a reference without dashes: one line, fitted by queue.js */
+.s-now-name { margin: .2vh 0 .3vh; font-size: clamp(1rem, 1.8vw, 2.4rem); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.s-now-time { font-size: clamp(.85rem, 1.05vw, 1.4rem); font-weight: 600; }
+.s-now.idle { background: var(--line); color: #fff; }
+.s-now.idle .s-idle { display: block; padding: 1.6vh 0; font-size: clamp(1.1rem, 1.8vw, 2.4rem); font-weight: 700; }
+.s-now.flash { animation: q-flash 1s ease-in-out 3; }
+@keyframes q-flash { 50% { transform: scale(1.04); box-shadow: 0 0 0 .6vw rgba(255, 211, 77, .55); } }
+/* a call (11 December 2026): "Please come to Counter 2" across the foot of the box for 30 seconds (queue.js takes it off) */
+.s-call { margin: .8vh -1vw -1vh; padding: .7vh 1vw .8vh; border-radius: 0 0 12px 12px; background: var(--navy-deep); color: #fff;
+  font-size: clamp(1rem, 1.8vw, 2.4rem); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.s-next-h { margin: 1vh 1.2vw 0; font-size: clamp(.8rem, .95vw, 1.3rem); font-weight: 700; color: #c9d6f7; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; }
+.s-next-note { margin: 0 1.2vw .6vh; font-size: clamp(.75rem, .9vw, 1.2rem); font-weight: 600; color: var(--now); line-height: 1.3; }
+/* those waiting: the numbers only, five to a row, in order left to right; the next one outlined */
+.s-list { list-style: none; margin: 0; padding: 0 .8vw .4vh; overflow: hidden; flex: 1; min-height: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: min-content; align-content: start; gap: .6vh .5vw; }
+.s-list li { padding: .2em 0; border: 1px solid var(--line); border-radius: 8px; background: var(--night); text-align: center; line-height: 1.25; white-space: nowrap; overflow: hidden;
+  font-size: calc(clamp(1.1rem, 1.9vw, 2.6rem) * var(--q-fit, 1)); font-weight: 700; font-variant-numeric: tabular-nums; }   /* --q-fit: set by queue.js, 1 down to .75 */
+.s-list li:first-child { border: 2px solid var(--now); }
+/* marked present by reception (10 December 2026): green, with a tick before the number; the key under Next says so */
+.s-list li.here { background: #1f8a4c; border-color: #8ee6ad; color: #fff; }
+.s-list li.here:first-child { border-color: var(--now); }
+.s-list .s-tick { margin-right: .15em; font-size: .7em; vertical-align: .12em; }
+.s-key { margin: -.2vh 1.2vw .7vh; font-size: clamp(.8rem, 1.05vw, 1.45rem); font-weight: 700; color: #fff; line-height: 1.3; }
+.s-key .s-tick { display: inline-block; min-width: 1.6em; margin-right: .3em; border: 1px solid #8ee6ad; border-radius: 5px; background: #1f8a4c; color: #fff; text-align: center; }
+.s-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.s-more { padding: .3vh 1.2vw .8vh; color: #c9d6f7; font-size: clamp(.8rem, 1vw, 1.4rem); line-height: 1.3; }
+.s-none { padding: 1vh 1.4vw; color: #c9d6f7; font-size: clamp(.9rem, 1.4vw, 1.9rem); }
+/* marked Not here: at the foot of the counter, so a latecomer can find their number (two lines at most, then "and N more") */
+.s-missed { flex: none; margin: 0 .8vw .8vh; padding: .5vh .8vw .6vh; border: 2px solid var(--now); border-radius: 10px; background: rgba(255, 211, 77, .1); }
+.s-missed-h { font-size: clamp(.8rem, .95vw, 1.3rem); font-weight: 700; color: var(--now); line-height: 1.3; }
+.s-missed-list { font-size: clamp(.85rem, 1.1vw, 1.5rem); line-height: 1.5; max-height: 3.6em; overflow: hidden; }
+.s-chip { display: inline-block; margin: .15em .5em .15em 0; padding: 0 .45em; border-radius: 6px; background: rgba(255, 255, 255, .12); color: #fff; white-space: nowrap;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+.s-chip[hidden] { display: none; }
+.s-chip b { font-variant-numeric: tabular-nums; }
+.s-missed-list.bare .nm { display: none; }   /* too many to show with names: the numbers only */
+.s-missed-more { font-size: clamp(.8rem, .95vw, 1.3rem); color: #c9d6f7; line-height: 1.3; }
+.s-foot { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 2vw;
+  padding: .6vh 2.4vw; background: var(--navy-deep); font-size: clamp(.8rem, 1.1vw, 1.5rem); line-height: 1.3; }
+.s-note { display: flex; flex-direction: column; gap: .3vh; }
+.s-mind { color: var(--now); }
+.s-stale { color: var(--now); font-weight: 700; }
+.s-tools { display: flex; gap: .6rem; transition: opacity .4s; }
+.s-tools .q-btn { min-height: 2.4rem; padding: .3rem .8rem; border-color: #c9d6f7; background: transparent; color: #fff; font-size: .9rem; }
+body.idle-mouse { cursor: none; }
+body.idle-mouse .s-tools { opacity: 0; }
+.s-empty { grid-column: 1 / -1; align-self: center; text-align: center; font-size: clamp(1.4rem, 3vw, 3.6rem); color: #c9d6f7; }
+body[data-q=screen] .q-form { color: var(--ink); }
+
+/* ------------------------------------------------------------------ counter staff page (phone) */
+body[data-q=counter] { background: var(--wash); }
+.c-wrap { max-width: 34rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+.c-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .8rem; }
+.c-top h1 { margin: 0; font-size: 1.15rem; color: var(--navy-deep); }
+.c-top .q-btn { min-height: 2.4rem; padding: .3rem .7rem; font-size: .9rem; white-space: nowrap; flex: none; }
+.c-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+.c-pick { display: grid; gap: .6rem; }
+.c-pick .q-btn { justify-content: space-between; text-align: left; }
+.c-pick small { font-weight: 500; color: var(--muted); }
+.c-now { text-align: center; }
+.c-now .lbl { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.c-now .ref-pre { display: block; font-size: .95rem; color: var(--muted); }
+.c-now .ref-num { display: block; font-size: 3rem; font-weight: 800; line-height: 1.1; color: var(--navy-deep); font-variant-numeric: tabular-nums; }
+.c-now .nm { margin: .15rem 0 .2rem; font-size: 1.3rem; font-weight: 700; line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; }
+.c-now .t { font-weight: 600; }
+.c-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; }
+.c-actions .primary { grid-column: 1 / -1; min-height: 3.6rem; font-size: 1.2rem; }
+.c-count { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1rem; row-gap: .2rem; margin-top: .8rem; color: var(--muted); font-size: .9rem; }
+.c-list { list-style: none; margin: 0; padding: 0; }
+.q-row { display: grid; grid-template-columns: 3.2rem 1fr auto; align-items: center; gap: .5rem; padding: .55rem 0; border-bottom: 1px solid var(--wash); }
+.q-row .ref { display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; font-variant-numeric: tabular-nums; }   /* wraps between prefix and number, never inside the number */
+@media (max-width: 520px) {   /* a reference without dashes cannot wrap: on a phone its label and Call button go under it */
+  .q-row.long { grid-template-columns: 3.2rem 1fr; row-gap: .35rem; }
+  .q-row.long > span:last-child { grid-column: 2; }
+}
+.q-row .ref-pre { color: var(--muted); font-size: .8rem; }
+.q-row .ref-num { font-weight: 700; }
+.q-row .nm { flex-basis: 100%; font-size: .88rem; color: var(--ink); overflow-wrap: anywhere; }
+.chip { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--wash); color: var(--navy-deep); }
+.chip.current { background: var(--now); color: var(--now-ink); }
+.chip.done { background: var(--ok-wash); color: var(--ok); }
+.chip.skipped { background: var(--warn-wash); color: var(--warn); }
+.q-row button { min-height: 2.2rem; padding: .25rem .6rem; border: 1px solid var(--navy); border-radius: 8px; background: var(--paper); color: var(--navy); font-weight: 700; font-size: .85rem; cursor: pointer; }
+.q-row button:disabled { opacity: .5; cursor: default; }
+.q-end { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .35rem; }
+/* present marks (set at reception) on both counters' lists, and the reception list */
+.chip.here { background: var(--ok-wash); color: var(--ok); }
+.chip.away { background: #eef1f6; color: var(--muted); font-weight: 600; }
+.q-row .q-where { flex-basis: 100%; font-size: .78rem; color: var(--muted); }
+.q-row .q-mark { flex-basis: 100%; margin-top: .25rem; }
+.q-row button.mark-here { background: var(--navy); color: #fff; }
+.q-row button.is-here { border-color: var(--ok); background: var(--ok-wash); color: var(--ok); }
+.q-none { padding: .6rem 0; color: var(--muted); }
+.c-find-label { display: block; font-weight: 600; margin: .8rem 0 .3rem; }
+#r-find, .c-walk select { width: 100%; padding: .7rem .8rem; border: 1px solid #8792ad; border-radius: 8px; font-size: 1.05rem; background: var(--paper); color: var(--ink); }
+#r-find:focus, .c-walk select:focus { outline: 3px solid var(--navy); outline-offset: 2px; }
+.c-status { min-height: 1.4rem; margin: .4rem 0 0; font-size: .9rem; color: var(--muted); }
+.c-status.err { color: var(--em); font-weight: 700; }
+/* walk-ins */
+.c-walk summary { cursor: pointer; font-weight: 700; color: var(--navy-deep); min-height: 2rem; display: flex; align-items: center; }
+.c-walk label { display: block; font-weight: 600; margin: .8rem 0 .3rem; }
+.c-walk input { width: 100%; padding: .7rem .8rem; border: 1px solid #8792ad; border-radius: 8px; font-size: 1.05rem; }
+.c-walk input:focus { outline: 3px solid var(--navy); outline-offset: 2px; }
+.c-walk-btns { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .8rem; }
+.c-walk-time { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; align-items: stretch; }
+.c-walk-time input { min-height: 2.75rem; }
+.c-walk-note { margin: .7rem 0 0; font-size: .85rem; color: var(--muted); }
+.q-row .q-w { font-size: .72rem; font-weight: 700; color: var(--navy); }

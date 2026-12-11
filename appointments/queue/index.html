@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hall queue screen | Consulate General of India, Auckland</title>
+<link rel="stylesheet" href="../../assets/queue.css?v=20261211">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script src="../../assets/appointments-config.js" defer></script>
+<script src="../../assets/queue.js?v=20261211" defer></script>
+</head>
+<body data-q="screen">
+<header class="s-head">
+  <div><div class="s-org">Consulate General of India, Auckland</div><div class="s-date" id="s-date">Appointments today</div></div>
+  <div class="s-clock" id="s-clock" aria-label="Time now"></div>
+</header>
+<main>
+  <div id="s-setup" hidden>
+    <form class="q-form" id="setup-form" autocomplete="off">
+      <h1>Set up this hall screen</h1>
+      <p>For Consulate staff. Do this once on the PC connected to the hall screen. After that, this browser shows the queue by itself. If this PC was set up before, use the same name again.</p>
+      <label for="setup-name">Name for this screen</label>
+      <input id="setup-name" maxlength="40" placeholder="For example: Hall TV">
+      <label for="setup-pass">Hall screen passphrase</label>
+      <input id="setup-pass" type="password" required autocomplete="off">
+      <button type="submit" class="q-btn primary">Set up this screen</button>
+      <p class="q-msg" id="setup-msg" role="alert" hidden></p>
+    </form>
+  </div>
+  <div id="s-board" hidden>
+    <div class="s-grid" id="s-grid" aria-live="polite"></div>
+  </div>
+</main>
+<footer class="s-foot">
+  <span class="s-note"><span>The numbers are the last three digits of your booking reference. Please wait until yours appears under <strong>Now serving</strong> at your counter.</span><span><strong class="s-mind">Please keep in mind:</strong> we try to keep to appointment times, but you may be called a little earlier or later.</span></span>
+  <span class="s-stale" id="s-stale" hidden></span>
+  <span class="s-stale s-mute" id="s-mute" hidden>Click anywhere on this screen once to turn the sound on.</span>
+  <span class="s-tools"><button type="button" class="q-btn" id="s-sound" aria-pressed="false">Sound on</button><button type="button" class="q-btn" id="s-full">Full screen</button></span>
+</footer>
+</body>
+</html>

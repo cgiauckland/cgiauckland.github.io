@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Counter queue | Consulate General of India, Auckland</title>
+<link rel="stylesheet" href="../../assets/queue.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script src="../../assets/appointments-config.js" defer></script>
+<script src="../../assets/queue.js?v=20261210" defer></script>
+</head>
+<body data-q="counter">
+<main class="c-wrap">
+  <div id="c-signin" hidden>
+    <form class="q-form" id="signin-form" autocomplete="off">
+      <h1>Counter queue</h1>
+      <p>For Consulate counter and reception staff only. Sign in with the staff passphrase.</p>
+      <label for="signin-pass">Staff passphrase</label>
+      <input id="signin-pass" type="password" required autocomplete="off">
+      <button type="submit" class="q-btn primary">Sign in</button>
+      <p class="q-msg" id="signin-msg" role="alert" hidden></p>
+    </form>
+  </div>
+  <div id="c-main" hidden>
+    <div class="c-top">
+      <div><h1 id="c-title">Counter queue</h1><div id="c-date"></div></div>
+      <button type="button" class="q-btn" id="c-signout">Sign out</button>
+    </div>
+    <div class="c-card" id="c-pick" hidden>
+      <div class="c-pick" id="c-pick-list"></div>
+    </div>
+    <div id="c-queue" hidden>
+      <div class="c-card c-now-card" id="c-now-card">
+        <div class="c-now" id="c-now" aria-live="polite"></div>
+        <div class="c-actions">
+          <button type="button" class="q-btn primary" id="c-next">Next</button>
+          <button type="button" class="q-btn" id="c-skip">Not here</button>
+          <button type="button" class="q-btn" id="c-undo">Undo</button>
+        </div>
+        <div class="c-count" id="c-count"></div>
+        <p class="c-status" id="c-status" role="status"></p>
+      </div>
+      <div class="c-card" id="c-recep-card" hidden>
+        <div class="c-count" id="r-count"></div>
+        <label for="r-find" class="c-find-label">Find a person</label>
+        <input id="r-find" type="search" placeholder="Name or last 3 digits" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="c-status" id="r-status" role="status"></p>
+      </div>
+      <details class="c-card c-walk" id="c-walk">
+        <summary>Add a walk-in</summary>
+        <form id="walk-form" autocomplete="off">
+          <div id="walk-counter-row" hidden>
+            <label for="walk-counter">Counter</label>
+            <select id="walk-counter"></select>
+          </div>
+          <label for="walk-name">Name</label>
+          <input id="walk-name" maxlength="120" autocomplete="off" autocapitalize="words" spellcheck="false">
+          <div class="c-walk-btns">
+            <button type="button" class="q-btn primary" id="walk-next">Add as next</button>
+            <button type="button" class="q-btn" id="walk-end">Add at the end</button>
+          </div>
+          <label for="walk-time">Or at a time</label>
+          <div class="c-walk-time">
+            <input id="walk-time" type="time">
+            <button type="button" class="q-btn" id="walk-at" disabled>Add at this time</button>
+          </div>
+          <p class="c-walk-note" id="walk-note">Name, and a time if you want one. Walk-ins are numbered W1, W2 and so on: tell the person their number. The hall screen shows the number, and the name once they are called. Undo removes one added by mistake.</p>
+          <p class="c-walk-note" id="walk-note-recep" hidden>Choose the counter, type the name, and a time if you want one. Walk-ins are numbered W1, W2 and so on: tell the person their number. Added here, they are marked present. Remove, on the list, takes off one added by mistake.</p>
+        </form>
+      </details>
+      <div class="c-card">
+        <ol class="c-list" id="c-list"></ol>
+      </div>
+      <div class="c-top">
+        <button type="button" class="q-btn" id="c-change">Change counter</button>
+        <button type="button" class="q-btn" id="c-refresh">Refresh</button>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
